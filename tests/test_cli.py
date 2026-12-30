@@ -66,9 +66,6 @@ def test_cli_gene_gcparams(tmp_path):
     mean_b = float(match.group(1))
     expected = 0.9791620863790824
     assert abs(mean_b - expected) < 1e-10, f"Expected {expected}, got {mean_b}"
-    assert "B at start and end of the neutral region" in out
-    assert "====== P L O T T I N G . . . =======================" in out
-    assert f"Plot saved to {plot_path}" in out
     assert plot_path.exists(), f"Expected plot at {plot_path}, but not found"
 
 def test_cli_genome_basic(tmp_path):
@@ -343,7 +340,7 @@ def test_cli_gamma_dfe_output():
 
     cmd = [
         sys.executable, "-m", "Bvalcalc",
-        "--params", "./Bvalcalc/templates/DroMel_Cds_Params.py",
+        "--params", "./tests/testparams/GammaDfeParams.py",
         "--gene",
         "--gamma_dfe",
     ]

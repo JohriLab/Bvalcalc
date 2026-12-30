@@ -58,17 +58,17 @@ def get_DFE_params(params_path: str | None = None, gamma_dfe: bool = False, cons
 
     # 4. Optional gamma-DFE override
     if GAMMA_DFE or gamma_dfe is not False: # The GAMMA_DFE is prop injected by CLI, gamma_dfe is provided by API
-        mean = getattr(pop, 'mean', None)
+        mean_s = getattr(pop, 'mean', None) * (1.0 / (2.0 * params["Nanc"])) # Convert mean from 2*N_anc*s to s
         shape = getattr(pop, 'shape', None)
         prop_syn = getattr(pop, 'proportion_synonymous', None)
-        if mean is None or shape is None or prop_syn is None:
+        if mean_s is None or shape is None or prop_syn is None:
             raise AttributeError(
                 "params must define 'mean', 'shape' and 'proportion_synonymous' when --gamma_dfe is active"
             )
         from .dfe_helper import gammaDFE_to_discretized
 
         f0, f_x, s_edges = gammaDFE_to_discretized(
-            mean,
+            mean_s,
             shape,
             prop_syn,
             s_cutoff=s_cutoff,
@@ -126,16 +126,18 @@ def get_DFE_params(params_path: str | None = None, gamma_dfe: bool = False, cons
     return params
 
 
-def gammaDFE_to_discretized(mean, shape, proportion_synonymous,
+def gammaDFE_to_discretized(mean_s, shape, proportion_synonymous,
                             s_cutoff=None):
+    
+    # Note that mean is defined at this point by "s", derived from the user input of "2*N_anc*s". It has already been converted by this point. 
 
-    if mean <= 0 or shape <= 0:
+    if mean_s <= 0 or shape <= 0:
         raise ValueError("`mean` and `shape` must be positive.")
 
     if not (0 <= proportion_synonymous < 1):
         raise ValueError("`proportion_synonymous` must be in [0, 1).")
 
-    theta = mean / shape
+    theta = mean_s / shape
     dist = st.gamma(a=shape, scale=theta)
 
     # ------------------------------------------------------------------
@@ -199,7 +201,7 @@ def gammaDFE_to_discretized(mean, shape, proportion_synonymous,
             f_x *= (scale - gamma_f0) / remaining
 
     print(f"Converting gamma distribution to discretized DFE")
-    print(f"Gamma params: mean s = {mean:.8f}, shape = {shape}, scale = {theta:.8f}")
+    print(f"Gamma params: mean s = {mean_s:.8f} (converted from 2*Nanc*s), shape = {shape}, scale = {theta:.8f}")
     print(f"s_edges, selection coefficient breakpoint for each bin = {s_edges}")
     print(f"s_cutoff, minimum selection coefficient for which BGS is calculated (below added to f0) = {s_cutoff:.6f}")
     print(f"f0, effectively neutral proportion in selected region = {f0:.6f}, of which {gamma_f0 if s_cutoff is not None else 0.0:.6f} is from the gamma distribution below cutoff")
