@@ -65,10 +65,10 @@ A fixed constant selective strength may be used for all selected sites, replacin
 Gamma DFE 
 ~~~~~~~~~~
 DFE parameters may be reported in the literature as a gamma distribution. **Bvalcalc** can take gamma distribution parameters which is converted to a discretized DFE to overwrite ``f0``, ``f1``, ``f2``, ``f3`` when ``--gamma_dfe`` is active.
-The gamma DFE is discretized into 9 bins with 10 break points of ``s = 1, 1e-1, 1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8, 0``. 
+The gamma DFE (specify mean as 2*Nanc*s) is discretized into 9 bins with 10 break points of ``s = 1, 1e-1, 1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8, 0``. 
 
 ``mean, shape, proportion_synonymous``
-    The mean and shape parameters of the gamma DFE, and the proportion of strictly neutral sites in the annotated regions (e.g. ~0.3 for synonymous sites in coding sequence annotations). 
+    The mean (in units of ``2*Nanc*s``) and shape parameters of the gamma DFE, and the proportion of strictly neutral sites in the annotated regions (e.g. ~0.3 for synonymous sites in coding sequence annotations). 
 
 If additional granularity is needed beyond the 9 bins, consider developing code to discretize your gamma distribution into additional bins which can be provided as input with ``--custom_dfe`` as described below.
 

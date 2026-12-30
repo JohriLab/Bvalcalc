@@ -50,7 +50,7 @@ Optional Arguments
 
 **-\-gamma_dfe**
   If included, use a gamma distribution to define the DFE using a grid of selection coefficients from 1 to 1e-8 in 10-fold steps (instead of the basic DFE parameters set by ``f0``, ``f1``, ``f2``, ``f3``). Adding this flag overrides the basic DFE parameters set by ``f0``, ``f1``, ``f2``, ``f3``). 
-  Note that ``mean``, ``shape`` and ``proportion_synonymous`` should be set in the parameters file when active.
+  Note that ``mean``  (in units of ``2*Nanc*s``), ``shape`` and ``proportion_synonymous`` should be set in the parameters file when active.
 
 **-\-constant_dfe**
   If included, use a constant fixed ``s`` value as the DFE of selected sites (instead of the basic DFE parameters set by ``f0``, ``f1``, ``f2``, ``f3``). Adding this flag overrides the basic DFE parameters set by ``f0``, ``f1``, ``f2``, ``f3``). 
